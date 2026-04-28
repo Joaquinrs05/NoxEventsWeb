@@ -1,0 +1,22 @@
+<section class="services" id="servicios">
+  <div class="services__container">
+    <div class="services__header">
+      <p class="services__label">LO QUE HACEMOS</p>
+      <h2 class="services__title">Nuestros <span class="gradient-text">Servicios</span></h2>
+      <div class="section-divider"></div>
+      <p class="services__subtitle">Cada evento es único. Cada detalle está pensado para que simplemente disfrutes.</p>
+    </div>
+
+    <div class="services__grid">
+      @for (service of services; track service.id) {
+        <div class="service-card" [id]="'service-' + service.id">
+          <div class="service-card__icon" [innerHTML]="service.icon"></div>
+          <div class="service-card__glow"></div>
+          <h3 class="service-card__title">{{ service.title }}</h3>
+          <p class="service-card__desc">{{ service.description }}</p>
+          <div class="service-card__accent"></div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

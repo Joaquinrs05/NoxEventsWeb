@@ -1,0 +1,37 @@
+<section class="gallery" id="galeria">
+  <div class="gallery__container">
+    <div class="gallery__header">
+      <p class="gallery__label">MOMENTOS NOX</p>
+      <h2 class="gallery__title">Nuestra <span class="gradient-text">Galería</span></h2>
+      <div class="section-divider"></div>
+      <p class="gallery__subtitle">Cada imagen, una historia. Cada evento, una experiencia única.</p>
+    </div>
+
+    <div class="gallery__grid">
+      @for (item of galleryItems; track item.id) {
+        <div class="gallery__item" [class]="'gallery__item--' + item.size" [id]="'gallery-item-' + item.id">
+          <div class="gallery__item-inner">
+            <div class="gallery__item-bg" [style.background]="item.gradient"></div>
+            <div class="gallery__item-overlay">
+              <div class="gallery__item-icon" [innerHTML]="item.icon"></div>
+              <span class="gallery__item-tag">{{ item.tag }}</span>
+            </div>
+            <div class="gallery__item-shine"></div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="gallery__cta">
+      <div class="gallery__cta-content">
+        <h3>¿Listo para crear tu experiencia NOX?</h3>
+        <p>Solicita tu presupuesto personalizado sin compromiso</p>
+      </div>
+      <a href="#contacto" id="gallery-cta" class="btn btn--primary">
+        <span>Contactar Ahora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>

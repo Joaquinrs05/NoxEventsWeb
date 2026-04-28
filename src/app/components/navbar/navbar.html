@@ -1,0 +1,20 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="navbar__logo">
+    <span class="navbar__logo-nox">NOX</span>
+    <span class="navbar__logo-events">EVENTS</span>
+  </div>
+
+  <button class="navbar__hamburger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Menú">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <ul class="navbar__links" [class.open]="menuOpen">
+    <li><a href="#inicio" (click)="closeMenu()">Inicio</a></li>
+    <li><a href="#servicios" (click)="closeMenu()">Servicios</a></li>
+    <li><a href="#nosotros" (click)="closeMenu()">Nosotros</a></li>
+    <li><a href="#galeria" (click)="closeMenu()">Galería</a></li>
+    <li><a href="#contacto" (click)="closeMenu()" class="navbar__cta">Solicitar Presupuesto</a></li>
+  </ul>
+</nav>

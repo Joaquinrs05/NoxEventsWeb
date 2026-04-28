@@ -1,0 +1,163 @@
+<section class="contact" id="contacto">
+  <div class="contact__container">
+    <div class="contact__header">
+      <p class="contact__label">HABLEMOS</p>
+      <h2 class="contact__title">Solicita tu <span class="gradient-text">Presupuesto</span></h2>
+      <div class="section-divider"></div>
+      <p class="contact__subtitle">Cuéntanos tu idea. Nosotros la convertimos en una experiencia NOX.</p>
+    </div>
+
+    <div class="contact__layout">
+      <!-- Form -->
+      <form class="contact__form" id="contact-form" (ngSubmit)="onSubmit()" #contactForm="ngForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name" class="form-label">Nombre *</label>
+            <input
+              id="name"
+              type="text"
+              class="form-input"
+              name="name"
+              [(ngModel)]="formData.name"
+              placeholder="Tu nombre completo"
+              required />
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Email *</label>
+            <input
+              id="email"
+              type="email"
+              class="form-input"
+              name="email"
+              [(ngModel)]="formData.email"
+              placeholder="tu&#64;email.com"
+              required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone" class="form-label">Teléfono</label>
+            <input
+              id="phone"
+              type="tel"
+              class="form-input"
+              name="phone"
+              [(ngModel)]="formData.phone"
+              placeholder="+34 600 000 000" />
+          </div>
+          <div class="form-group">
+            <label for="event-type" class="form-label">Tipo de Evento</label>
+            <select id="event-type" class="form-input form-select" name="eventType" [(ngModel)]="formData.eventType">
+              <option value="">Selecciona un tipo</option>
+              <option value="boda">Boda</option>
+              <option value="show">Show / Espectáculo</option>
+              <option value="dj">DJ & Música</option>
+              <option value="villa">Villa / Espacio</option>
+              <option value="corporativo">Evento Corporativo</option>
+              <option value="privado">Celebración Privada</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message" class="form-label">Cuéntanos tu evento *</label>
+          <textarea
+            id="message"
+            class="form-input form-textarea"
+            name="message"
+            [(ngModel)]="formData.message"
+            placeholder="Descripción del evento, fecha aproximada, número de invitados..."
+            rows="5"
+            required></textarea>
+        </div>
+
+        <button type="submit" id="contact-submit" class="btn btn--primary contact__submit">
+          <span>{{ submitted ? '¡Mensaje Enviado!' : 'Enviar Solicitud' }}</span>
+          <svg *ngIf="!submitted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <svg *ngIf="submitted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        </button>
+
+        <!-- WhatsApp shortcut -->
+        <div class="contact__whatsapp-banner">
+          <div class="contact__whatsapp-banner-text">
+            <span class="contact__whatsapp-label">¿Prefieres escribirnos directamente?</span>
+            <span class="contact__whatsapp-sub">Respuesta rápida garantizada</span>
+          </div>
+          <a
+            id="whatsapp-cta"
+            href="https://wa.me/34693059343?text=Hola%20NOX%20Events%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20un%20evento."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+            </svg>
+            <span>Hablar por WhatsApp</span>
+          </a>
+        </div>
+      </form>
+
+      <!-- Info Panel -->
+      <div class="contact__info">
+        <div class="contact__info-card">
+          <h3>Información de Contacto</h3>
+
+          <div class="contact__info-item">
+            <div class="contact__info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 21s-8-7.5-8-13a8 8 0 0 1 16 0c0 5.5-8 13-8 13z"/><circle cx="12" cy="8" r="2.5"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Ubicación</strong>
+              <span>Málaga · Costa del Sol</span>
+              <span>Disponibles en toda España</span>
+            </div>
+          </div>
+
+          <div class="contact__info-item">
+            <div class="contact__info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Email</strong>
+              <span>info&#64;noxevents.es</span>
+            </div>
+          </div>
+
+          <div class="contact__info-item">
+            <div class="contact__info-icon contact__info-icon--wa">
+              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+              </svg>
+            </div>
+            <div>
+              <strong>WhatsApp</strong>
+              <a href="https://wa.me/34693059343?text=Hola%20NOX%20Events%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20un%20evento." target="_blank" rel="noopener" class="contact__wa-number">+34 693 05 93 43</a>
+            </div>
+          </div>
+
+          <div class="contact__social">
+            <p>Síguenos en Instagram</p>
+            <a href="https://instagram.com/noxevents.es" id="ig-link" target="_blank" rel="noopener" class="contact__ig-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+              </svg>
+              &#64;noxevents.es
+            </a>
+          </div>
+        </div>
+
+        <div class="contact__quote">
+          <blockquote>
+            "No es un evento. Es una experiencia NOX."
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

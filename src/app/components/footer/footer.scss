@@ -1,0 +1,214 @@
+.footer {
+  background: #080808;
+  border-top: 1px solid rgba(138, 43, 226, 0.15);
+  position: relative;
+  overflow: hidden;
+
+  &__glow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse at center bottom, rgba(138, 43, 226, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 72px 40px 32px;
+
+    @media (max-width: 600px) {
+      padding: 48px 24px 24px;
+    }
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 56px;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+
+    svg {
+      width: 40px;
+      height: 34px;
+      filter: drop-shadow(0 0 8px rgba(138, 43, 226, 0.5));
+    }
+
+    div {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+  }
+
+  &__logo-nox {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    color: var(--color-white);
+  }
+
+  &__logo-events {
+    font-family: var(--font-heading);
+    font-size: 0.55rem;
+    font-weight: 300;
+    letter-spacing: 0.55em;
+    color: var(--color-cyan);
+    margin-top: 2px;
+  }
+
+  &__tagline {
+    font-family: var(--font-heading);
+    font-size: 0.6rem;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    color: rgba(245, 245, 245, 0.35);
+    text-transform: uppercase;
+  }
+
+  &__location {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: rgba(245, 245, 245, 0.4);
+    font-weight: 300;
+  }
+
+  &__links-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    h4 {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--color-white);
+      text-transform: uppercase;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      li a {
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        font-weight: 300;
+        color: rgba(245, 245, 245, 0.4);
+        transition: color 0.25s ease;
+        text-decoration: none;
+
+        &:hover {
+          color: var(--color-purple-light);
+        }
+      }
+    }
+  }
+
+  &__contact-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    h4 {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--color-white);
+      text-transform: uppercase;
+    }
+
+    p {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: rgba(245, 245, 245, 0.4);
+      font-weight: 300;
+    }
+  }
+
+  &__cta {
+    margin-top: 8px;
+    display: inline-block;
+    padding: 12px 24px;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: var(--gradient-nox);
+    color: var(--color-white);
+    border-radius: 2px;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+
+    &:hover {
+      box-shadow: 0 0 35px rgba(138, 43, 226, 0.5);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid rgba(245, 245, 245, 0.06);
+    gap: 16px;
+    flex-wrap: wrap;
+
+    p {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: rgba(245, 245, 245, 0.25);
+    }
+  }
+
+  &__slogan {
+    font-family: var(--font-heading);
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: transparent !important;
+    background: var(--gradient-nox-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    @media (max-width: 600px) {
+      display: none;
+    }
+  }
+}

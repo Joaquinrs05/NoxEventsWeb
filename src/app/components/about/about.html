@@ -1,0 +1,79 @@
+<section class="about" id="nosotros">
+  <div class="about__container">
+    <!-- Left: Visual -->
+    <div class="about__visual">
+      <div class="about__card">
+        <div class="about__card-glow"></div>
+        <div class="about__logo-big">
+          <svg viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NOX isotipo">
+            <line x1="20" y1="8" x2="100" y2="92" stroke="url(#aboutGrad)" stroke-width="8" stroke-linecap="round"/>
+            <line x1="100" y1="8" x2="20" y2="92" stroke="url(#aboutGrad)" stroke-width="8" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="aboutGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8A2BE2"/>
+                <stop offset="100%" stop-color="#00F0FF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="about__stats">
+          <div class="stat">
+            <span class="stat__number gradient-text">+200</span>
+            <span class="stat__label">Eventos realizados</span>
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <span class="stat__number gradient-text">100%</span>
+            <span class="stat__label">Clientes satisfechos</span>
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <span class="stat__number gradient-text">ESP</span>
+            <span class="stat__label">Toda España</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location badge -->
+      <div class="about__badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 21s-8-7.5-8-13a8 8 0 0 1 16 0c0 5.5-8 13-8 13z"/><circle cx="12" cy="8" r="2.5"/>
+        </svg>
+        <div>
+          <strong>Málaga · Costa del Sol</strong>
+          <span>Nos desplazamos por toda España</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Text -->
+    <div class="about__text">
+      <p class="about__label">QUIÉNES SOMOS</p>
+      <h2 class="about__title">La energía que <span class="gradient-text">transforma</span> tus eventos</h2>
+      <div class="section-divider" style="margin: 16px 0 32px;"></div>
+
+      <p class="about__body">
+        En NOX Events creamos eventos privados donde la música, la energía y el show lo cambian todo.
+        Cada detalle está pensado para que simplemente disfrutes.
+      </p>
+      <p class="about__body">
+        Nacidos en la Costa del Sol, llevamos la experiencia NOX a bodas, celebraciones y eventos exclusivos
+        por toda España. No somos solo organizadores: somos creadores de momentos únicos.
+      </p>
+
+      <ul class="about__features">
+        @for (feat of features; track feat) {
+          <li class="about__feature">
+            <div class="about__feature-dot"></div>
+            <span>{{ feat }}</span>
+          </li>
+        }
+      </ul>
+
+      <a href="#contacto" id="about-cta" class="btn btn--primary" style="margin-top: 40px; display: inline-flex;">
+        <span>Solicita Disponibilidad</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>

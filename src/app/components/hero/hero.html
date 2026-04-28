@@ -1,0 +1,68 @@
+<section class="hero" id="inicio">
+  <!-- Particle/glow background -->
+  <div class="hero__bg">
+    <div class="hero__glow hero__glow--purple"></div>
+    <div class="hero__glow hero__glow--cyan"></div>
+    <div class="hero__particles">
+      <span *ngFor="let p of particles" class="particle" [style.left]="p.left" [style.animationDelay]="p.delay" [style.animationDuration]="p.duration"></span>
+    </div>
+    <!-- Grid overlay -->
+    <div class="hero__grid"></div>
+  </div>
+
+  <div class="hero__content">
+    <!-- Logo / Brand -->
+    <div class="hero__logo" data-aos="fade-down">
+      <div class="hero__logo-icon">
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- X shape with glow -->
+          <line x1="20" y1="5" x2="80" y2="75" stroke="url(#noxGrad)" stroke-width="6" stroke-linecap="round"/>
+          <line x1="80" y1="5" x2="20" y2="75" stroke="url(#noxGrad)" stroke-width="6" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="noxGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8A2BE2"/>
+              <stop offset="100%" stop-color="#00F0FF"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="hero__logo-text">
+        <span class="hero__logo-name">NOX</span>
+        <span class="hero__logo-sub">EVENTS</span>
+      </div>
+    </div>
+
+    <!-- Tag line -->
+    <p class="hero__tagline">CREAMOS EXPERIENCIAS INOLVIDABLES</p>
+
+    <!-- Main slogan -->
+    <h1 class="hero__slogan">
+      <span class="line1">NO ES SOLO UN EVENTO,</span>
+      <span class="line2">
+        ES UNA EXPERIENCIA
+        <span class="gradient-text"> NOX.</span>
+      </span>
+    </h1>
+
+    <!-- Sub description -->
+    <p class="hero__desc">
+      Bodas · Shows · DJ · Villas · Eventos Exclusivos<br/>
+      <span>Costa del Sol · Toda España</span>
+    </p>
+
+    <!-- CTAs -->
+    <div class="hero__actions">
+      <a href="#contacto" id="hero-cta-primary" class="btn btn--primary">
+        <span>Solicitar Presupuesto</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#servicios" id="hero-cta-secondary" class="btn btn--outline">Ver Servicios</a>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero__scroll" aria-hidden="true">
+    <span></span>
+    <p>Desliza</p>
+  </div>
+</section>
